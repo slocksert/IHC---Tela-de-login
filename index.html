@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBank - Login Seguro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient)" stroke-width="3"/>
+                        <path d="M 30 50 L 45 65 L 70 35" stroke="url(#gradient)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>NeoBank</h1>
+                <p class="tagline">Seu futuro financeiro começa aqui</p>
+            </div>
+
+            <form id="loginForm" class="login-form" autocomplete="off">
+                <div class="input-group">
+                    <label for="username">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Usuário
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="Digite seu usuário"
+                        autocomplete="off"
+                        required
+                    >
+                    <span class="input-feedback" id="usernameFeedback"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        Senha
+                    </label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Digite sua senha"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar senha">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="input-feedback" id="passwordFeedback"></span>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar">
+                            <div class="strength-fill"></div>
+                        </div>
+                        <span class="strength-text"></span>
+                    </div>
+                </div>
+
+                <div class="remember-forgot">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span class="checkmark"></span>
+                        Lembrar-me
+                    </label>
+                    <a href="#" class="forgot-link" id="forgotPassword">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    <span class="button-text">Acessar conta</span>
+                    <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+
+                <div class="divider">
+                    <span>ou entre com</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="social-button" id="biometricLogin" aria-label="Login com biometria">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2a4 4 0 0 1 4 4c0 1.5-.5 2-1.5 3.5S13 12 13 13v3M12 17h.01M6 6a6 6 0 0 1 12 0c0 3-2 5-2 9M6 15a6 6 0 0 0 6 6"></path>
+                        </svg>
+                        <span>Biometria</span>
+                    </button>
+                    <button type="button" class="social-button" id="qrLogin" aria-label="Login com QR Code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                            <path d="M14 14h1M16 14h1M18 14h1M19 16v1M19 18v1M19 20v1M17 20h-1M15 20h-1"></path>
+                        </svg>
+                        <span>QR Code</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="signup-section">
+                <p>Novo no NeoBank? <a href="#" id="signupLink">Crie sua conta grátis</a></p>
+            </div>
+
+            <div class="security-badge">
+                <svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                </svg>
+                <span>Conexão 100% segura e criptografada</span>
+            </div>
+        </div>
+
+        <!-- Modal de sucesso -->
+        <div class="modal" id="successModal">
+            <div class="modal-content success">
+                <div class="modal-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#10b981" stroke-width="5"/>
+                        <path d="M 25 50 L 40 65 L 75 30" stroke="#10b981" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>Login Realizado com Sucesso!</h2>
+                <p>Bem-vindo de volta ao NeoBank</p>
+                <div class="user-info">
+                    <p><strong>Usuário:</strong> <span id="loggedUsername"></span></p>
+                    <p><strong>Último acesso:</strong> <span id="lastAccess"></span></p>
+                </div>
+                <button class="modal-button" id="closeSuccess">Acessar Conta</button>
+            </div>
+        </div>
+
+        <!-- Modal de erro -->
+        <div class="modal" id="errorModal">
+            <div class="modal-content error">
+                <div class="modal-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#ef4444" stroke-width="5"/>
+                        <path d="M 35 35 L 65 65 M 65 35 L 35 65" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2>Acesso Negado</h2>
+                <p id="errorMessage">Usuário ou senha incorretos</p>
+                <p class="error-hint">Dica: Tente usar as credenciais de demonstração</p>
+                <button class="modal-button" id="closeError">Tentar Novamente</button>
+            </div>
+        </div>
+
+        <!-- Secao de ajuda -->
+        <div class="help-section">
+            <button class="help-button" id="helpButton" aria-label="Ajuda">?</button>
+            <div class="help-tooltip" id="helpTooltip">
+                <h4>Credenciais de Demonstração</h4>
+                <div class="demo-credentials">
+                    <p><strong>Usuário:</strong> demo</p>
+                    <p><strong>Senha:</strong> Demo@123</p>
+                </div>
+                <p class="help-note">Use estas credenciais para testar o sistema</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
